@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafted Pixels — Relight your shopfront</title>
+<meta name="description" content="Crafted Pixels redesigns and builds clear, characterful websites for small businesses." />
+<meta name="theme-color" content="#FAF4E8" />
+<link rel="icon" type="image/png" href="assets/logo-mark.png" />
+<link rel="apple-touch-icon" href="assets/logo-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF4E8;
+    --ink:#26303F;
+    --ink-soft:#454F63;
+    --coral:#E8735F;
+    --coral-wash: rgba(232,115,95,0.16);
+    --teal:#3E9C93;
+    --teal-wash: rgba(62,156,147,0.16);
+    --ochre:#E3A53E;
+    --ochre-wash: rgba(227,165,62,0.18);
+    --plum:#8C6A9C;
+    --plum-wash: rgba(140,106,156,0.14);
+    --faded:#847E6C;
+    --line: rgba(46,58,78,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* paper grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    opacity:0.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3,.display{
+    font-family:'Instrument Serif', serif;
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:0;
+    margin:0;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--coral-wash); color:var(--ink);}
+  .brush{
+    font-family:'Caveat',cursive;
+    font-weight:700;
+  }
+  .content{position:relative; z-index:1;}
+
+  /* watercolor blob backdrop, reused */
+  .blob{
+    position:absolute; border-radius:50%; filter:blur(50px);
+    mix-blend-mode:multiply; pointer-events:none; z-index:0;
+  }
+
+  /* squiggle underline */
+  .squiggle{
+    display:block; width:100%; height:14px; margin-top:2px;
+  }
+
+  /* NAV */
+  nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 6vw;
+    position:relative; z-index:5;
+  }
+  .logo{
+    font-family:'Instrument Serif', serif; font-style:italic; font-size:1.4rem; color:var(--ink);
+    white-space:nowrap;
+  }
+  .brand-logo{
+    display:flex; align-items:center; width:min(224px, 30vw); min-width:176px;
+    text-decoration:none;
+  }
+  .brand-logo img{
+    display:block; width:100%; height:auto; mix-blend-mode:multiply;
+    filter:saturate(0.96) contrast(1.02);
+  }
+  .brand-logo .sr-label{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  @media (max-width:700px){
+    nav{ padding-top:20px; padding-bottom:20px; }
+    .brand-logo{ width:188px; min-width:0; }
+    .nav-links{ gap:18px; font-size:0.8rem; }
+    .nav-cta{ padding:10px 15px; font-size:0.78rem; }
+  }
+  @media (max-width:520px){
+    nav{ align-items:flex-start; flex-wrap:wrap; gap:16px; }
+    .brand-logo{ width:174px; }
+    .nav-links{ order:3; width:100%; justify-content:flex-start; gap:22px; }
+    .nav-cta{ margin-left:auto; }
+  }
+  .logo .dot{color:var(--coral);}
+  .nav-links{display:flex; gap:38px; font-size:0.92rem; font-weight:500; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    background:var(--ink); color:var(--paper);
+    padding:11px 22px; border-radius:24px; font-size:0.86rem; font-weight:600; text-decoration:none;
+  }
+
+  /* HERO */
+  .hero{
+    padding:6vh 6vw 6vh; max-width:1280px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+    position:relative;
+  }
+  .hero .blob.b1{width:520px; height:480px; background:var(--coral); top:-140px; left:-160px; opacity:0.55;}
+  .hero .blob.b2{width:420px; height:420px; background:var(--teal); top:80px; right:-120px; opacity:0.5;}
+  .hero .blob.b3{width:280px; height:260px; background:var(--ochre); bottom:-100px; left:20%; opacity:0.4;}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal); font-weight:600; margin-bottom:20px;
+    background:rgba(255,255,255,0.55); padding:7px 14px; border-radius:20px;
+    border:1px solid var(--line);
+  }
+  .hero h1{
+    font-size:clamp(2.9rem, 5vw, 4.6rem); line-height:1.04; color:var(--ink);
+  }
+  .hero h1 .hl{color:var(--coral); position:relative;}
+  .hero p.lede{
+    margin-top:26px; font-size:1.16rem; line-height:1.6; max-width:44ch; color:var(--ink-soft);
+  }
+  .hero-ctas{margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--coral); color:#fff; padding:15px 28px; border-radius:26px;
+    font-weight:600; text-decoration:none; font-size:1rem;
+    box-shadow:0 10px 24px -8px rgba(232,115,95,0.55);
+  }
+  .btn-secondary{
+    padding:15px 28px; border:1.5px solid var(--ink); border-radius:26px;
+    font-weight:600; text-decoration:none; font-size:1rem; color:var(--ink);
+  }
+
+  /* signature: painted OPEN sign */
+  .sign-box{ display:flex; align-items:center; justify-content:center; position:relative; padding:20px; }
+  .sign-plaque{
+    background:rgba(255,255,255,0.6);
+    border:1.5px solid var(--line);
+    border-radius:18px;
+    padding:44px 34px;
+    text-align:center;
+    position:relative;
+    backdrop-filter: blur(2px);
+  }
+  .paint-open{
+    font-family:'Caveat',cursive; font-weight:700;
+    font-size:clamp(3.2rem, 6vw, 4.6rem);
+    color:var(--coral);
+    position:relative;
+    display:inline-block;
+    transform:rotate(-3deg);
+  }
+  .paint-open::after{
+    content:"";
+    position:absolute; left:-6%; right:-6%; top:8%; bottom:6%;
+    background:var(--coral); opacity:0.14;
+    filter:blur(14px); z-index:-1; border-radius:50%;
+  }
+  .sign-sub{
+    margin-top:10px; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--teal); font-weight:600;
+  }
+
+  /* COMPARE — kept as the favourite mechanic, re-skinned */
+  .compare-wrap{max-width:1280px; margin:6vh auto 12vh; padding:0 6vw; position:relative;}
+  .compare-label-row{
+    display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;
+    letter-spacing:0.04em; text-transform:uppercase; margin-bottom:12px;
+  }
+  .compare-label-row .before{color:var(--faded);}
+  .compare-label-row .after{color:var(--teal);}
+  .compare{
+    position:relative; width:100%; aspect-ratio:16/8.4; border-radius:18px; overflow:hidden;
+    border:1.5px solid var(--line);
+    box-shadow:0 30px 70px -30px rgba(46,58,78,0.28);
+  }
+  .before-panel, .after-panel{position:absolute; inset:0; display:flex; flex-direction:column;}
+  .before-panel{
+    background:linear-gradient(160deg, #E7E1CE, #DAD3BC);
+    filter:saturate(0.4);
+  }
+  .before-panel .fake-nav{
+    padding:13px 22px; font-size:0.85rem; color:#6B6656; border-bottom:1px solid rgba(46,58,78,0.12);
+  }
+  .before-panel .fake-body{padding:32px 26px;}
+  .before-panel h4{
+    font-family:'Work Sans',sans-serif; font-weight:700; color:#5C5747; font-size:1.5rem; margin:0 0 10px;
+  }
+  .before-panel p{color:#6B6656; font-size:0.87rem; line-height:1.6; max-width:36ch; margin:0 0 14px;}
+  .before-panel .fake-btn{
+    display:inline-block; background:#CFC7AA; color:#4A4638; padding:9px 16px; font-size:0.76rem; font-weight:600; border:1px solid #B8AF8E;
+  }
+  .before-panel .badge{
+    position:absolute; top:16px; right:16px; background:#4A4638; border:1px solid #4A4638;
+    color:#F0EBDA; font-size:0.7rem; padding:6px 12px; letter-spacing:0.04em; text-transform:uppercase; font-weight:700;
+  }
+
+  .after-panel{
+    background:linear-gradient(150deg, #FFF9F0, #F5EEDE);
+    clip-path: inset(0 0 0 var(--split, 50%));
+  }
+  .after-panel::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 20% 20%, var(--coral-wash), transparent 45%),
+                radial-gradient(circle at 85% 15%, var(--teal-wash), transparent 40%),
+                radial-gradient(circle at 70% 90%, var(--ochre-wash), transparent 45%);
+    pointer-events:none;
+  }
+  .after-panel .fake-nav{
+    padding:13px 22px; font-size:0.85rem; color:var(--teal); border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; position:relative;
+  }
+  .after-panel .fake-body{padding:32px 26px; position:relative;}
+  .after-panel h4{
+    font-family:'Instrument Serif',serif; font-style:italic; color:var(--ink); font-size:1.7rem; margin:0 0 10px;
+  }
+  .after-panel p{color:var(--ink-soft); font-size:0.87rem; line-height:1.6; max-width:34ch; margin:0 0 16px;}
+  .after-panel .fake-btn{
+    display:inline-block; background:var(--coral); color:#fff; padding:10px 20px; font-size:0.8rem; font-weight:600; border-radius:20px;
+  }
+
+  .divider-handle{
+    position:absolute; top:0; bottom:0; left:var(--split, 50%); width:2px;
+    background:#fff; transform:translateX(-1px);
+    box-shadow:0 0 0 1px rgba(46,58,78,0.15);
+  }
+  .divider-handle::after{
+    content:"⟷"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:42px; height:42px; border-radius:50%; background:#fff; border:2px solid var(--coral);
+    display:flex; align-items:center; justify-content:center; font-size:1.05rem; color:var(--coral);
+    box-shadow:0 6px 18px rgba(46,58,78,0.2);
+  }
+  .compare-slider{
+    width:100%; margin-top:16px; -webkit-appearance:none; appearance:none;
+    height:3px; border-radius:2px; background:var(--line); outline:none;
+  }
+  .compare-slider::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:50%;
+    background:var(--coral); cursor:pointer; border:3px solid #fff;
+    box-shadow:0 3px 10px rgba(232,115,95,0.5);
+  }
+
+  /* STAT STRIP */
+  .stat-strip{
+    padding:36px 6vw; display:flex; justify-content:center; gap:8vw; flex-wrap:wrap; text-align:center;
+    position:relative; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .stat-strip .stat-num{ font-family:'Instrument Serif',serif; font-style:italic; font-size:2.3rem; color:var(--coral);}
+  .stat-strip .stat-label{font-size:0.85rem; color:var(--ink-soft); margin-top:4px; max-width:22ch;}
+
+  /* SERVICES */
+  .board-section{padding:12vh 6vw; max-width:1280px; margin:0 auto; position:relative;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; flex-wrap:wrap; gap:20px;}
+  .section-head h2{font-size:clamp(2.1rem,3.6vw,3rem); max-width:16ch; color:var(--ink);}
+  .section-head p{max-width:34ch; color:var(--ink-soft); font-size:0.98rem; line-height:1.55;}
+  .eyebrow-small{font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--plum); font-weight:700; margin-bottom:12px;}
+
+  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .service-card{
+    border:1.5px solid var(--line); border-radius:20px; padding:34px 28px;
+    background:rgba(255,255,255,0.5); position:relative; overflow:hidden;
+  }
+  .service-card::before{
+    content:""; position:absolute; width:180px; height:180px; border-radius:50%;
+    filter:blur(40px); opacity:0.35; top:-60px; right:-60px; mix-blend-mode:multiply;
+  }
+  .service-card:nth-child(1)::before{background:var(--coral);}
+  .service-card:nth-child(2)::before{background:var(--teal);}
+  .service-card:nth-child(3)::before{background:var(--ochre);}
+  .service-card .item-num{
+    font-family:'Caveat',cursive; font-weight:700; font-size:1.6rem;
+  }
+  .service-card:nth-child(1) .item-num{color:var(--coral);}
+  .service-card:nth-child(2) .item-num{color:var(--teal);}
+  .service-card:nth-child(3) .item-num{color:var(--ochre);}
+  .service-card h3{font-family:'Instrument Serif',serif; font-style:italic; font-size:1.5rem; margin:14px 0 10px; color:var(--ink); position:relative;}
+  .service-card p{font-size:0.92rem; color:var(--ink-soft); line-height:1.6; margin:0 0 18px; position:relative;}
+  .service-card .item-note{
+    font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:var(--ink); position:relative;
+  }
+
+  /* PROCESS — scroll-driven build sequence */
+  .process-section{padding:12vh 6vw; position:relative; background:rgba(255,255,255,0.4); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .process-inner{max-width:1280px; margin:0 auto;}
+  .build-grid{
+    display:grid; grid-template-columns: 0.95fr 1.05fr; gap:60px; margin-top:20px;
+  }
+  .build-sticky{
+    position:sticky; top:110px; align-self:start;
+  }
+  .mock-browser{
+    border-radius:16px; overflow:hidden; border:1.5px solid var(--line);
+    background:#EFE9DA; box-shadow:0 30px 70px -30px rgba(46,58,78,0.3);
+    position:relative;
+  }
+  .mock-topbar{
+    background:#E4DEC9; padding:12px 16px; display:flex; align-items:center; gap:7px;
+  }
+  .mock-topbar span{width:9px; height:9px; border-radius:50%; background:#C9C2AB;}
+  .mock-canvas{ position:relative; padding:34px 28px; min-height:340px; overflow:hidden; transition: background 0.7s ease;}
+  .mock-blob-a, .mock-blob-b{
+    position:absolute; border-radius:50%; filter:blur(40px); mix-blend-mode:multiply;
+    opacity:0; transition: opacity 0.8s ease;
+  }
+  .mock-blob-a{width:220px; height:200px; background:var(--coral); top:-40px; right:-40px;}
+  .mock-blob-b{width:180px; height:170px; background:var(--teal); bottom:-30px; left:-20px;}
+  .mock-nav{
+    height:14px; width:70px; border-radius:4px; background:#CFC7AA; margin-bottom:34px;
+    transition: all 0.6s ease; position:relative; z-index:1;
+  }
+  .mock-line{
+    height:16px; border-radius:4px; background:#CFC7AA; margin-bottom:12px;
+    transition: all 0.6s ease; position:relative; z-index:1;
+  }
+  .mock-line.l1{width:78%; height:26px;}
+  .mock-line.l2{width:55%;}
+  .mock-btn{
+    margin-top:22px; width:130px; height:38px; border-radius:20px; background:#CFC7AA;
+    transition: all 0.6s ease; position:relative; z-index:1;
+  }
+  .mock-badge-live{
+    position:absolute; top:16px; right:16px; font-size:0.7rem; font-weight:700; letter-spacing:0.05em;
+    text-transform:uppercase; padding:6px 12px; border-radius:20px; background:var(--teal); color:#fff;
+    opacity:0; transform:translateY(-6px); transition: all 0.5s ease; z-index:2;
+  }
+
+  /* state 1 — as found */
+  .mock-canvas[data-active="1"]{ filter:grayscale(0.5) brightness(0.96); }
+
+  /* state 2 — structure forming */
+  .mock-canvas[data-active="2"] .mock-nav{background:#B7AF92; width:90px;}
+  .mock-canvas[data-active="2"] .mock-line{background:#B7AF92;}
+  .mock-canvas[data-active="2"] .mock-line.l1{width:85%;}
+
+  /* state 3 — colour arrives */
+  .mock-canvas[data-active="3"]{ background:#FBF6EB; }
+  .mock-canvas[data-active="3"] .mock-blob-a,
+  .mock-canvas[data-active="3"] .mock-blob-b{opacity:0.5;}
+  .mock-canvas[data-active="3"] .mock-nav{background:var(--ink); width:100px;}
+  .mock-canvas[data-active="3"] .mock-line.l1{background:var(--ink); font-style:italic;}
+  .mock-canvas[data-active="3"] .mock-line.l2{background:var(--ink-soft); opacity:0.7;}
+  .mock-canvas[data-active="3"] .mock-btn{background:rgba(232,115,95,0.35); border:1.5px solid var(--coral);}
+
+  /* state 4 — live */
+  .mock-canvas[data-active="4"]{ background:linear-gradient(150deg,#FFF9F0,#F5EEDE); }
+  .mock-canvas[data-active="4"] .mock-blob-a,
+  .mock-canvas[data-active="4"] .mock-blob-b{opacity:0.65;}
+  .mock-canvas[data-active="4"] .mock-nav{background:var(--coral); width:110px;}
+  .mock-canvas[data-active="4"] .mock-line.l1{background:var(--ink); width:88%;}
+  .mock-canvas[data-active="4"] .mock-line.l2{background:var(--teal); width:60%;}
+  .mock-canvas[data-active="4"] .mock-btn{background:var(--coral); border:none; box-shadow:0 8px 20px -6px rgba(232,115,95,0.55);}
+  .mock-canvas[data-active="4"] .mock-badge-live{opacity:1; transform:translateY(0);}
+
+  .build-steps{ display:flex; flex-direction:column; gap:0; }
+  .build-step{
+    min-height:62vh; display:flex; flex-direction:column; justify-content:center;
+    padding:20px 0 20px 30px; border-left:2px solid var(--line);
+    opacity:0.4; transition: opacity 0.4s ease;
+  }
+  .build-step.active{ opacity:1; border-left:2px solid var(--coral); }
+  .build-step .step{
+    font-family:'Caveat',cursive; font-weight:700; color:var(--plum); font-size:2.2rem; display:block; margin-bottom:14px;
+  }
+  .build-step.active .step{ color:var(--coral); }
+  .build-step h4{font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; font-size:1.7rem; margin-bottom:12px; color:var(--ink);}
+  .build-step p{font-size:0.98rem; line-height:1.65; color:var(--ink-soft); margin:0; max-width:42ch;}
+
+  @media (max-width:900px){
+    .build-grid{grid-template-columns:1fr;}
+    .build-sticky{position:sticky; top:70px; margin-bottom:20px;}
+    .build-step{min-height:auto; padding:26px 0 26px 22px;}
+  }
+
+  /* PRICING */
+  .pricing-section{padding:12vh 6vw; max-width:1280px; margin:0 auto; position:relative;}
+  .price-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+  .price-card{border:1.5px solid var(--line); border-radius:22px; padding:42px 36px; background:rgba(255,255,255,0.5); position:relative; overflow:hidden;}
+  .price-card.highlight{
+    border-color:var(--coral); background:linear-gradient(160deg, rgba(255,255,255,0.7), var(--coral-wash));
+  }
+  .price-card .tag{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; color:var(--teal); margin-bottom:14px;}
+  .price-card.highlight .tag{color:var(--coral);}
+  .price-card h3{font-family:'Instrument Serif',serif; font-style:italic; font-size:1.6rem; margin-bottom:6px; color:var(--ink);}
+  .price-card .amount{font-family:'Instrument Serif',serif; font-style:italic; font-size:2.3rem; margin:16px 0; color:var(--ink);}
+  .price-card .amount span{font-size:0.95rem; font-family:'Work Sans',sans-serif; font-style:normal; font-weight:500; color:var(--ink-soft);}
+  .price-card ul{list-style:none; padding:0; margin:22px 0 0; font-size:0.92rem; line-height:2.2; color:var(--ink-soft);}
+  .price-card ul li::before{content:"~ "; color:var(--coral); font-weight:700;}
+
+  /* CTA */
+  .cta-section{text-align:center; padding:13vh 6vw 6vh; max-width:760px; margin:0 auto; position:relative;}
+  .cta-section .blob{width:400px; height:360px; background:var(--teal); top:-80px; left:50%; transform:translateX(-50%); opacity:0.3;}
+  .cta-section h2{font-size:clamp(2.2rem,4.4vw,3.4rem); color:var(--ink);}
+  .cta-section p{margin:20px auto 0; max-width:44ch; color:var(--ink-soft); font-size:1.04rem; line-height:1.6;}
+  .btn-cta-big{
+    display:inline-flex; align-items:center; gap:10px; margin-top:36px;
+    background:var(--ink); color:var(--paper); padding:18px 34px; border-radius:30px;
+    font-weight:600; text-decoration:none; font-size:1.05rem;
+  }
+
+  .status-toggle-wrap{ margin-top:56px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .status-label{font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);}
+  .status-toggle{
+    font-family:'Caveat',cursive; font-weight:700; font-size:2rem; padding:14px 40px; border-radius:30px;
+    border:2px solid var(--teal); color:var(--teal); transform:rotate(-2deg); background:rgba(255,255,255,0.5);
+  }
+
+  footer{
+    border-top:1px solid var(--line); padding:34px 6vw; display:flex; justify-content:space-between;
+    align-items:center; font-size:0.85rem; color:var(--ink-soft); flex-wrap:wrap; gap:12px; position:relative;
+  }
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .service-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr 1fr;}
+    .price-grid{grid-template-columns:1fr;}
+  }
+
+  /* CHAT WIDGET */
+  .chat-fab{
+    position:fixed; bottom:26px; right:26px; z-index:100;
+    display:flex; align-items:center; gap:9px;
+    background:var(--coral); color:#fff; border:none; cursor:pointer;
+    padding:15px 22px; border-radius:30px; font-family:'Work Sans',sans-serif; font-weight:600; font-size:0.95rem;
+    box-shadow:0 14px 30px -8px rgba(232,115,95,0.55);
+    transition: transform 0.2s ease;
+  }
+  .chat-fab:hover{ transform:translateY(-2px); }
+  .chat-fab .bubble-icon{ font-size:1.1rem; }
+
+  .chat-panel{
+    position:fixed; bottom:96px; right:26px; z-index:101;
+    width:340px; max-width:88vw; max-height:70vh;
+    background:var(--paper); border:1.5px solid var(--line); border-radius:20px;
+    box-shadow:0 40px 90px -24px rgba(46,58,78,0.4);
+    overflow:hidden; display:flex; flex-direction:column;
+    opacity:0; transform:translateY(16px) scale(0.98); pointer-events:none;
+    transition: all 0.25s ease;
+  }
+  .chat-panel.open{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+
+  .chat-header{
+    background:var(--ink); color:var(--paper); padding:20px 22px;
+    display:flex; justify-content:space-between; align-items:flex-start;
+  }
+  .chat-title{ font-family:'Instrument Serif',serif; font-style:italic; font-size:1.4rem; }
+  .chat-sub{ font-size:0.8rem; color:#c7cdd9; margin-top:6px; }
+  .chat-close{
+    background:none; border:none; color:var(--paper); font-size:1.1rem; cursor:pointer; opacity:0.7; line-height:1;
+  }
+  .chat-close:hover{ opacity:1; }
+
+  .chat-body{ padding:20px; overflow-y:auto; flex:1; }
+
+  .chat-bubble{ display:flex; gap:10px; align-items:flex-start; margin-bottom:16px; }
+  .chat-avatar{
+    width:34px; height:34px; border-radius:50%; flex-shrink:0;
+    background:var(--coral-wash); color:var(--coral); display:flex; align-items:center; justify-content:center;
+    font-family:'Instrument Serif',serif; font-style:italic; font-weight:600; font-size:0.95rem;
+  }
+  .chat-text{
+    background:#fff; border:1px solid var(--line); border-radius:14px 14px 14px 4px;
+    padding:14px 16px; font-size:0.92rem; line-height:1.5; color:var(--ink-soft);
+  }
+  .chat-cta{
+    display:block; margin-top:12px; width:100%;
+    background:var(--ink); color:var(--paper); border:none; border-radius:20px;
+    padding:11px 16px; font-size:0.88rem; font-weight:600; cursor:pointer; font-family:'Work Sans',sans-serif;
+  }
+  .chat-cta:hover{ background:var(--coral); }
+
+  .chat-form{ display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+  .chat-form input, .chat-form textarea{
+    font-family:'Work Sans',sans-serif; font-size:0.9rem; padding:11px 13px;
+    border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink);
+    resize:none; outline:none;
+  }
+  .chat-form input:focus, .chat-form textarea:focus{ border-color:var(--coral); }
+  .chat-send{
+    background:var(--coral); color:#fff; border:none; border-radius:20px;
+    padding:12px 16px; font-weight:600; font-size:0.92rem; cursor:pointer; font-family:'Work Sans',sans-serif;
+  }
+  .chat-send:hover{ opacity:0.92; }
+
+  .chat-confirm{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px;
+    font-size:0.9rem; line-height:1.55; color:var(--ink-soft);
+  }
+
+  @media (max-width:480px){
+    .chat-panel{ right:14px; bottom:88px; }
+    .chat-fab{ right:14px; bottom:18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="content">
+
+<nav>
+  <a href="#" class="brand-logo" aria-label="Crafted Pixels — Design, Develop, Elevate">
+    <img src="assets/logo-full.png" alt="Crafted Pixels — Design · Develop · Elevate">
+    <span class="sr-label">Crafted Pixels — Design · Develop · Elevate</span>
+  </a>
+  <div class="nav-links">
+    <a href="#work">The work</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="#cta" class="nav-cta">Book a look</a>
+</nav>
+
+<section class="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div>
+    <div class="eyebrow">Currently taking on new shopfronts</div>
+    <h1>Your website is a sign<br>above the door.<br><span class="hl">Most have faded.</span></h1>
+    <p class="lede">I repaint the online front door for independent businesses whose site hasn't changed since it launched — or never existed. You see it fully built before anything costs you a penny.</p>
+    <div class="hero-ctas">
+      <a href="#cta" class="btn-primary">Get yours repainted</a>
+      <a href="#work" class="btn-secondary">See it before/after</a>
+    </div>
+  </div>
+  <div class="sign-box">
+    <div class="sign-plaque">
+      <div class="paint-open">Open</div>
+      <div class="sign-sub">for business, finally</div>
+    </div>
+  </div>
+</section>
+
+<div class="compare-wrap" id="work">
+  <div class="compare-label-row">
+    <span class="before">Before — found this online, 2026</span>
+    <span class="after">After — repainted by Crafted Pixels</span>
+  </div>
+  <div class="compare">
+    <div class="before-panel">
+      <span class="badge">Last updated 2017</span>
+      <div class="fake-nav">Home &nbsp;|&nbsp; About &nbsp;|&nbsp; Contact Us</div>
+      <div class="fake-body">
+        <h4>Welcome To Our Website</h4>
+        <p>We are a family run business established many years providing quality service to all our valued customers in the local area and beyond.</p>
+        <span class="fake-btn">Click Here For More Info</span>
+      </div>
+    </div>
+    <div class="after-panel" id="afterPanel">
+      <div class="fake-nav"><span>Maple &amp; Vine</span><span>Book a table →</span></div>
+      <div class="fake-body">
+        <h4>Sunday roasts, done properly.</h4>
+        <p>Locally sourced, cooked fresh from 12. Tables go fast — reserve yours in under a minute.</p>
+        <span class="fake-btn">Reserve a table</span>
+      </div>
+    </div>
+    <div class="divider-handle" id="handle"></div>
+  </div>
+  <input type="range" min="0" max="100" value="50" class="compare-slider" id="slider">
+</div>
+
+<div class="stat-strip">
+  <div><div class="stat-num">72%</div><div class="stat-label">of customers judge a business by its website first</div></div>
+  <div><div class="stat-num">5–7 days</div><div class="stat-label">from first chat to a live, working site</div></div>
+  <div><div class="stat-num">£0</div><div class="stat-label">paid before you've seen the redesign</div></div>
+</div>
+
+<section class="board-section" id="pricing-anchor">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow-small">What's on offer</div>
+      <h2>Three things, done properly</h2>
+    </div>
+    <p>No "digital transformation" jargon. No agency waffle.</p>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="item-num">i.</div>
+      <h3>The redesign</h3>
+      <p>A full working mockup of your new site, built around what your business actually sells — sent over before any money changes hands.</p>
+      <div class="item-note">Free to see</div>
+    </div>
+    <div class="service-card">
+      <div class="item-num">ii.</div>
+      <h3>The build</h3>
+      <p>If you like it, I build it properly — fast, mobile-friendly, and easy for customers to actually contact you from.</p>
+      <div class="item-note">Fixed price upfront</div>
+    </div>
+    <div class="service-card">
+      <div class="item-num">iii.</div>
+      <h3>The upkeep</h3>
+      <p>Hosting, small edits, and someone to call when something breaks — so it never fades again.</p>
+      <div class="item-note">Monthly, cancel anytime</div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section" id="process">
+  <div class="process-inner">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow-small">How it works</div>
+        <h2>Watch it come together</h2>
+      </div>
+      <p>Scroll — this is roughly what happens to your site, in order.</p>
+    </div>
+    <div class="build-grid">
+      <div class="build-sticky">
+        <div class="mock-browser">
+          <div class="mock-topbar"><span></span><span></span><span></span></div>
+          <div class="mock-canvas" id="mockCanvas" data-active="1">
+            <div class="mock-blob-a"></div>
+            <div class="mock-blob-b"></div>
+            <div class="mock-badge-live">● Live</div>
+            <div class="mock-nav"></div>
+            <div class="mock-line l1"></div>
+            <div class="mock-line l2"></div>
+            <div class="mock-btn"></div>
+          </div>
+        </div>
+      </div>
+      <div class="build-steps">
+        <div class="build-step" data-step="1">
+          <span class="step">i.</span>
+          <h4>I look at what you've got</h4>
+          <p>Or what you don't — plenty of the businesses I work with have no site at all yet. This is it as it stands: dated, or empty.</p>
+        </div>
+        <div class="build-step" data-step="2">
+          <span class="step">ii.</span>
+          <h4>I build the redesign</h4>
+          <p>Real structure goes in first — navigation, layout, hierarchy — built around your actual business, not a template with your logo dropped in.</p>
+        </div>
+        <div class="build-step" data-step="3">
+          <span class="step">iii.</span>
+          <h4>We look at it together</h4>
+          <p>Colour, tone and content arrive. Fifteen minutes, no slide deck. If it's not right for you, that's the end of it — no hard sell.</p>
+        </div>
+        <div class="build-step" data-step="4">
+          <span class="step">iv.</span>
+          <h4>It goes live</h4>
+          <p>Built, tested on mobile, handed over — with upkeep sorted so it stays exactly this sharp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow-small">Pricing</div>
+      <h2>Straightforward, both start free</h2>
+    </div>
+    <p>Two ways to work together. You decide after you've seen the redesign.</p>
+  </div>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="tag">One-off</div>
+      <h3>Build only</h3>
+      <div class="amount">From £750</div>
+      <ul>
+        <li>Full custom site, built and launched</li>
+        <li>Mobile-first, fast-loading</li>
+        <li>One round of revisions included</li>
+        <li>You host it, you own it outright</li>
+      </ul>
+    </div>
+    <div class="price-card highlight">
+      <div class="tag">Most businesses choose this</div>
+      <h3>Build + upkeep</h3>
+      <div class="amount">From £450 <span>+ £95/mo</span></div>
+      <ul>
+        <li>Everything in Build Only</li>
+        <li>Hosting, security &amp; backups handled</li>
+        <li>Small edits included each month</li>
+        <li>Direct line to me if anything breaks</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="blob"></div>
+  <h2>Want to see yours repainted?</h2>
+  <p>Send your business name and, if you've got one, a link to your current site. I'll build the redesign and send it over — no charge, no obligation.</p>
+  <a href="mailto:hello@craftedpixels.co.uk" class="btn-cta-big">hello@craftedpixels.co.uk →</a>
+
+  <div class="status-toggle-wrap">
+    <div class="status-label">Taking on new projects</div>
+    <div class="status-toggle">Open</div>
+  </div>
+</section>
+
+<footer>
+  <div>Crafted Pixels — Manchester, UK</div>
+  <div>hello@craftedpixels.co.uk</div>
+</footer>
+
+</div>
+
+<button class="chat-fab" id="chatFab"><span class="bubble-icon">💬</span> Chat</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div>
+      <div class="chat-title">Drop us a line!</div>
+      <div class="chat-sub">We'll respond as soon as we can.</div>
+    </div>
+    <button class="chat-close" id="chatClose">✕</button>
+  </div>
+  <div class="chat-body">
+    <div class="chat-bubble">
+      <div class="chat-avatar">CP</div>
+      <div class="chat-text">
+        Let me know if you have any questions — or send your business name and I'll build you a free redesign.
+        <button class="chat-cta" id="chatStart">I have a question</button>
+      </div>
+    </div>
+    <div class="chat-form" id="chatForm" style="display:none;">
+      <input type="text" id="chatName" placeholder="Your name">
+      <input type="email" id="chatEmail" placeholder="Email address">
+      <textarea id="chatMsg" rows="3" placeholder="Your business name, and what you're after"></textarea>
+      <button class="chat-send" id="chatSend">Send</button>
+    </div>
+    <div class="chat-confirm" id="chatConfirm" style="display:none;">
+      That's opened your email app with everything filled in — just hit send there and I'll get back to you shortly.
+    </div>
+  </div>
+</div>
+
+<script>
+  const slider = document.getElementById('slider');
+  const afterPanel = document.getElementById('afterPanel');
+  const handle = document.getElementById('handle');
+  slider.addEventListener('input', (e) => {
+    const val = e.target.value + '%';
+    afterPanel.style.setProperty('--split', val);
+    handle.style.left = val;
+  });
+
+  // Scroll-driven build sequence
+  const mockCanvas = document.getElementById('mockCanvas');
+  const buildSteps = document.querySelectorAll('.build-step');
+  const stepObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const stepEl = entry.target;
+      const stepNum = stepEl.getAttribute('data-step');
+      if (entry.isIntersecting) {
+        buildSteps.forEach(s => s.classList.remove('active'));
+        stepEl.classList.add('active');
+        mockCanvas.setAttribute('data-active', stepNum);
+      }
+    });
+  }, { root: null, rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+  buildSteps.forEach(s => stepObserver.observe(s));
+
+  // Chat widget
+  const chatFab = document.getElementById('chatFab');
+  const chatPanel = document.getElementById('chatPanel');
+  const chatClose = document.getElementById('chatClose');
+  const chatStart = document.getElementById('chatStart');
+  const chatForm = document.getElementById('chatForm');
+  const chatConfirm = document.getElementById('chatConfirm');
+  const chatSend = document.getElementById('chatSend');
+
+  chatFab.addEventListener('click', () => chatPanel.classList.toggle('open'));
+  chatClose.addEventListener('click', () => chatPanel.classList.remove('open'));
+  chatStart.addEventListener('click', () => {
+    chatForm.style.display = 'flex';
+    chatStart.style.display = 'none';
+  });
+  chatSend.addEventListener('click', () => {
+    const name = document.getElementById('chatName').value || 'there';
+    const email = document.getElementById('chatEmail').value;
+    const msg = document.getElementById('chatMsg').value;
+    const subject = encodeURIComponent('Enquiry from ' + name + ' via craftedpixels.co.uk');
+    const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+    window.location.href = 'mailto:hello@craftedpixels.co.uk?subject=' + subject + '&body=' + body;
+    chatForm.style.display = 'none';
+    chatConfirm.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
